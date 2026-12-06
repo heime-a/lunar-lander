@@ -1,0 +1,421 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #020305;
+  color: #cfe8ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+#cabinet {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  gap: 8px;
+  background: radial-gradient(circle at 50% 45%, #0c1018 0%, #020305 75%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TOP SYSTEM BAR
+   ========================================================================== */
+#cabinet-bar {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  background: rgba(10, 14, 22, 0.92);
+  border: 1px solid #1b2535;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.bar-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.bar-hints {
+  font-size: 11px;
+  color: #7c96b2;
+  letter-spacing: 0.04em;
+  gap: 10px;
+}
+
+.bar-hints b {
+  color: #d6ecff;
+  font-weight: 700;
+}
+
+.cab-btn {
+  appearance: none;
+  background: #0d131d;
+  color: #a8c7e4;
+  border: 1px solid #2a3a52;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+
+.cab-btn:hover {
+  background: #162233;
+  color: #ffffff;
+  border-color: #5b82b2;
+}
+
+.cab-btn:active {
+  transform: translateY(1px);
+}
+
+.cab-btn.active {
+  color: #eaf6ff;
+  border-color: #6ea9e6;
+  box-shadow: 0 0 8px rgba(120, 195, 255, 0.25);
+}
+
+.cab-btn-warn {
+  border-color: #4a3340;
+  color: #e4b8c4;
+}
+
+.cab-btn-warn.armed {
+  background: #401420;
+  border-color: #ff6b8b;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 90, 130, 0.45);
+}
+
+.cab-badge {
+  cursor: default;
+  background: #0e241b;
+  border-color: #3da878;
+  color: #8df2c3;
+}
+
+/* ==========================================================================
+   CENTER VECTOR CRT DISPLAY
+   ========================================================================== */
+#crt-bezel {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#crt-screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000000;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 3px #18202c,
+    0 0 0 6px #090c11,
+    0 12px 40px rgba(0, 0, 0, 0.9),
+    inset 0 0 36px rgba(150, 210, 255, 0.05);
+}
+
+@media (max-aspect-ratio: 4/3) {
+  #crt-screen {
+    width: 100%;
+    height: auto;
+  }
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+}
+
+#crt-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(190, 230, 255, 0.02) 0%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.48) 100%);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+  border-radius: 14px;
+  transition: opacity 0.2s ease;
+}
+
+body.crt-off #crt-overlay {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   ERGONOMIC FLIGHT DECK — Left/Right Rotate + Center ABORT + Thrust Lever
+   ========================================================================== */
+#touch-deck {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px 8px;
+  margin-top: 2px;
+  background: rgba(8, 12, 20, 0.76);
+  border: 1px solid #182232;
+  border-radius: 16px;
+  touch-action: none;
+}
+
+.pad-zone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.arcade-btn {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: radial-gradient(circle at 35% 28%, #283649 0%, #111824 66%, #080c13 100%);
+  border: 2px solid #4d6788;
+  color: #dff0ff;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  box-shadow:
+    0 5px 0 #06090e,
+    0 8px 16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px rgba(255, 255, 255, 0.22);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.btn-glyph {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.btn-label {
+  font-size: 9.5px;
+  line-height: 1;
+  opacity: 0.92;
+}
+
+.arcade-btn.pressed {
+  transform: translateY(3px);
+  background: radial-gradient(circle at 50% 50%, #5288c4 0%, #1e3b5c 70%, #0d1d30 100%);
+  border-color: #a8dcff;
+  color: #ffffff;
+  box-shadow:
+    0 1px 0 #06090e,
+    0 0 16px rgba(150, 215, 255, 0.6);
+}
+
+/* Emergency ABORT pill button (authentic Atari red-accented panic button) */
+.arcade-btn-abort {
+  width: 68px;
+  height: 44px;
+  border-radius: 22px;
+  border-color: #8c3f4d;
+  background: radial-gradient(circle at 35% 28%, #471c26 0%, #240d13 70%, #120609 100%);
+  color: #ffccd6;
+}
+
+.arcade-btn-abort.pressed {
+  background: radial-gradient(circle at 50% 50%, #c93b56 0%, #6e1828 70%, #380b14 100%);
+  border-color: #ff8fa4;
+  box-shadow: 0 1px 0 #06090e, 0 0 18px rgba(255, 90, 120, 0.65);
+}
+
+/* Authentic 1979 Vertical Proportional Thrust Lever */
+.lever-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.thrust-lever {
+  position: relative;
+  width: 78px;
+  height: 112px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0b131e 0%, #060a10 100%);
+  border: 2px solid #4c7399;
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.85),
+    0 4px 12px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.thrust-lever.active {
+  border-color: #9dd4ff;
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.85),
+    0 0 16px rgba(130, 205, 255, 0.45);
+}
+
+.thrust-ticks {
+  position: absolute;
+  inset: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.thrust-ticks span {
+  display: block;
+  height: 1px;
+  background: rgba(145, 200, 255, 0.24);
+}
+
+.thrust-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: linear-gradient(180deg, rgba(165, 230, 255, 0.72) 0%, rgba(70, 145, 225, 0.35) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.thrust-handle {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -12px;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #5d84ab 0%, #2a425c 55%, #162436 100%);
+  border: 1.5px solid #bfe3ff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.lever-caption {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #a8d2f8;
+}
+
+/* Responsive sizing for phones & foldables */
+@media (max-width: 820px) {
+  .bar-hints {
+    display: none;
+  }
+  #cabinet {
+    padding: max(4px, env(safe-area-inset-top)) 4px max(8px, env(safe-area-inset-bottom)) 4px;
+    gap: 6px;
+  }
+  #touch-deck {
+    padding: 8px 10px 6px;
+    gap: 8px;
+  }
+  .pad-zone {
+    gap: 10px;
+  }
+  .arcade-btn {
+    width: 66px;
+    height: 66px;
+  }
+  .arcade-btn-abort {
+    width: 60px;
+    height: 40px;
+  }
+  .thrust-lever {
+    width: 72px;
+    height: 102px;
+  }
+}
+
+@media (max-width: 440px) {
+  .cab-btn {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+  .pad-zone {
+    gap: 8px;
+  }
+  .arcade-btn {
+    width: 60px;
+    height: 60px;
+  }
+  .arcade-btn-abort {
+    width: 54px;
+    height: 36px;
+  }
+  .thrust-lever {
+    width: 66px;
+    height: 96px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #cabinet {
+    gap: 4px;
+    padding: 4px 8px;
+  }
+  #cabinet-bar {
+    padding: 3px 6px;
+  }
+  #touch-deck {
+    padding: 6px 10px;
+  }
+  .arcade-btn {
+    width: 54px;
+    height: 54px;
+  }
+  .arcade-btn-abort {
+    width: 54px;
+    height: 34px;
+  }
+  .thrust-lever {
+    width: 64px;
+    height: 82px;
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#000000" />
+  <g fill="none" stroke="#edf7ff" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <!-- Starfield dots -->
+    <circle cx="96" cy="96" r="4" fill="#ffffff" stroke="none" opacity="0.7" />
+    <circle cx="408" cy="112" r="4" fill="#ffffff" stroke="none" opacity="0.8" />
+    <circle cx="352" cy="76" r="3" fill="#ffffff" stroke="none" opacity="0.6" />
+    <!-- Jagged 1979 Lunar Horizon & Landing Pad -->
+    <polyline stroke-width="10" points="28,420 105,342 170,398 202,398 310,398 352,330 426,385 484,340" opacity="0.9" />
+    <!-- Highlighted Landing Pad Bar -->
+    <line stroke-width="14" x1="202" y1="398" x2="310" y2="398" />
+    <!-- Classic 1979 Atari Apollo Lunar Module -->
+    <g transform="translate(256,204) scale(7.5)">
+      <polygon stroke-width="1.5" points="-5,-13 5,-13 8,-9 8,-3 5,0 -5,0 -8,-3 -8,-9" />
+      <polygon stroke-width="1.3" points="-3,-9 3,-9 0,-6" />
+      <rect stroke-width="1.5" x="-9" y="0" width="18" height="6" />
+      <polyline stroke-width="1.4" points="-3.5,6 -5.5,10.5 5.5,10.5 3.5,6" />
+      <line stroke-width="1.5" x1="-8" y1="5" x2="-12" y2="14" />
+      <line stroke-width="1.5" x1="-14.5" y1="14" x2="-9.5" y2="14" />
+      <line stroke-width="1.5" x1="8" y1="5" x2="12" y2="14" />
+      <line stroke-width="1.5" x1="9.5" y1="14" x2="14.5" y2="14" />
+      <!-- Proportional Thrust Exhaust Plume -->
+      <polyline stroke-width="1.5" points="-4,11 0,24 4,11" opacity="0.95" />
+    </g>
+  </g>
+</svg>

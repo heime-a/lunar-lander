@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Authentic 1979 Atari Lunar Lander arcade recreation with DVG vector graphics, automatic close-up terrain zoom, proportional throttle, and discrete Web Audio synthesis.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LUNAR LANDER">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>LUNAR LANDER (1979 Atari Arcade)</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="cabinet">
+    <!-- Top System / Cabinet Toolbar — cleanly separated from bottom thumb controls -->
+    <header id="cabinet-bar">
+      <div class="bar-group">
+        <button id="btn-coin" class="cab-btn" title="Insert Coin (+750 Fuel — works mid-flight too! Key: 5 or C)">COIN +FUEL</button>
+        <button id="btn-start" class="cab-btn" title="Start Mission (1 or Enter)">START</button>
+        <button id="btn-mission" class="cab-btn" title="Cycle Mission Difficulty (Tab or V)">MODE: TRAINING</button>
+        <button id="btn-pause" class="cab-btn" title="Pause / Resume (P or Start)">PAUSE</button>
+        <button id="btn-restart" class="cab-btn cab-btn-warn" title="Restart Mission (Double-tap during flight, or R while paused/Game Over)">RESTART</button>
+      </div>
+      <div class="bar-group bar-hints" id="key-hints">
+        <span><b>←/→</b> ROTATE</span>
+        <span><b>↑/SPACE/RT</b> THRUST</span>
+        <span><b>↓</b> HOVER</span>
+        <span><b>SHIFT/Y</b> ABORT</span>
+        <span><b>C</b> +FUEL</span>
+      </div>
+      <div class="bar-group">
+        <span id="gamepad-status" class="cab-btn cab-badge hidden" title="Controller Connected">CTRL: ON</span>
+        <button id="btn-sound" class="cab-btn active" title="Toggle Sound (M)">SFX</button>
+        <button id="btn-crt" class="cab-btn active" title="Toggle Vector Glow (G)">CRT</button>
+        <button id="btn-touch" class="cab-btn" title="Toggle On-Screen Flight Controls">PAD</button>
+        <button id="btn-install" class="cab-btn hidden" title="Install Lunar Lander App">APP</button>
+      </div>
+    </header>
+
+    <!-- Main 4:3 Vector CRT Monitor -->
+    <main id="crt-bezel">
+      <div id="crt-screen">
+        <canvas id="game-canvas" width="1024" height="768"></canvas>
+        <div id="crt-overlay" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <!-- Ergonomic On-Screen Arcade Flight Deck: Left/Right Rotate + Center ABORT + Right Proportional Thrust Lever -->
+    <section id="touch-deck" class="hidden" aria-label="Lunar Lander Flight Controls">
+      <div class="pad-zone pad-left">
+        <button class="arcade-btn arcade-btn-steer" data-control="left" aria-label="Rotate Left">
+          <span class="btn-glyph">◄</span>
+          <span class="btn-label">LEFT</span>
+        </button>
+        <button class="arcade-btn arcade-btn-steer" data-control="right" aria-label="Rotate Right">
+          <span class="btn-glyph">►</span>
+          <span class="btn-label">RIGHT</span>
+        </button>
+      </div>
+
+      <div class="pad-zone pad-center">
+        <button class="arcade-btn arcade-btn-abort" data-control="abort" aria-label="Abort Emergency Burn">
+          <span class="btn-label">ABORT</span>
+        </button>
+      </div>
+
+      <div class="pad-zone pad-right">
+        <div class="lever-wrap">
+          <div id="thrust-lever" class="thrust-lever" role="slider" aria-label="Proportional Rocket Thrust Lever" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="thrust-ticks" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div id="thrust-fill" class="thrust-fill"></div>
+            <div id="thrust-handle" class="thrust-handle"></div>
+          </div>
+          <span class="lever-caption">THRUST</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="vectors.js?v=1"></script>
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
